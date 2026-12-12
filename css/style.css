@@ -78,10 +78,35 @@ body {
   margin-bottom: 1.5rem;
 }
 
+/* The picture of the stickers: not too big, round corners */
+.image-autocollants {
+  width: 10rem;
+  max-width: 60%;
+  border-radius: 1.5rem;
+}
+
 /* The sticker box for kids */
 .autocollants {
   background-color: #fbcfe8;
   border-radius: 2rem;
   padding: 1.5rem;
   text-align: center;
+}
+
+/* A card that is a link: no blue underline, same colors */
+a.carte {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* A pink button */
+.bouton {
+  display: inline-block;
+  background-color: #db2777;
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  text-decoration: none;
 }
