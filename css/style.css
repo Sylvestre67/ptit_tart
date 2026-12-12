@@ -1,0 +1,87 @@
+/* Our own styles for P'tit Tart */
+
+/* The Lato font, saved in our fonts folder */
+@font-face {
+  font-family: "Lato";
+  font-weight: 400;
+  src: url("../fonts/lato-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-weight: 700;
+  src: url("../fonts/lato-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-weight: 900;
+  src: url("../fonts/lato-900.woff2") format("woff2");
+}
+
+/* The page background: a soft pink */
+body {
+  background-color: #fff1f5;
+  font-family: "Lato", sans-serif;
+  color: #5b2a3c;
+}
+
+/* The big title at the top */
+.titre {
+  color: #db2777;
+  text-shadow: 2px 2px 0 #fbcfe8;
+}
+
+/* The logo: not too big, with round corners */
+.logo {
+  width: 20rem;
+  max-width: 85%;
+  border-radius: 1.5rem;
+}
+
+/* A card for each yummy thing on the menu */
+.carte {
+  background-color: white;
+  border: 3px dashed #f9a8d4;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+/* The card floats up 8 px when you touch it (no growing, no shadow) */
+.carte:hover {
+  transform: translateY(-8px);
+}
+
+/* Every picture has the same height, so every card has the same height */
+.carte .dessin,
+.carte .dessin-svg {
+  height: 4.5rem;
+}
+
+/* The big emoji picture on a card */
+.carte .dessin {
+  font-size: 3.5rem;
+  line-height: 4.5rem;
+}
+
+/* Our own drawn picture on a card: same size as the emojis */
+.carte .dessin-svg {
+  margin: 0 auto;
+}
+
+/* A section title like "Our menu" */
+.titre-section {
+  color: #be185d;
+  font-size: 1.875rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* The sticker box for kids */
+.autocollants {
+  background-color: #fbcfe8;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  text-align: center;
+}
