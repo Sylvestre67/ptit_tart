@@ -84,10 +84,3 @@ The site will be **visible to everyone** on the Internet.
   no real last name, no real address, no school, no phone number, no e-mail, no photo of a face.
 - If the child wants to add some, gently explain why we don't, and suggest made-up info instead.
 - No links to unknown websites.
-
-## Publishing on GitHub Pages
-
-- The site is published from the `main` branch, root folder (`/`).
-- Don't run `git commit` or `git push` unless the adult or the child asks.
-- Once published, the address looks like: `https://<username>.github.io/ptit_tart/`.
-  Changes can take a minute or two to show up.
