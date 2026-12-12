@@ -17,9 +17,9 @@
   src: url("../fonts/lato-900.woff2") format("woff2");
 }
 
-/* The page background: a soft pink */
+/* The page background: a light purple */
 body {
-  background-color: #fff1f5;
+  background-color: #f3e8ff;
   font-family: "Lato", sans-serif;
   color: #5b2a3c;
 }
