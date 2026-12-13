@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make your own smoothie - The Petite Tarte</title>
+  <!-- Tailwind: a box of ready-made crayons -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Our own style -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- The top of the page -->
+  <header class="text-center py-10 px-4">
+    <!-- The same smoothie we drew on the homepage -->
+    <svg class="dessin-grand mx-auto" viewBox="0 0 64 64" role="img" aria-label="A smoothie in a glass with a straw">
+        <!-- The straw -->
+        <path d="M36 30 L42 4 H52" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- The pink smoothie -->
+        <path d="M14 20 H50 L46 56 Q45.5 60 42 60 H22 Q18.5 60 18 56 Z" fill="#f9a8d4"/>
+        <!-- The creamy swirl on top -->
+        <path d="M14 20 Q20 14 26 20 Q32 14 38 20 Q44 14 50 20 Z" fill="#fdf2f8" stroke="#be185d" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Little fruit seeds -->
+        <g fill="#be185d">
+          <circle cx="24" cy="32" r="1.5"/>
+          <circle cx="38" cy="38" r="1.5"/>
+          <circle cx="29" cy="46" r="1.5"/>
+          <circle cx="40" cy="28" r="1.5"/>
+        </g>
+        <!-- The glass outline -->
+        <path d="M12 18 H52 L47 56 Q46.5 62 42 62 H22 Q17.5 62 17 56 Z" fill="none" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Shiny line on the glass -->
+        <path d="M20 28 L22 50" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+        <!-- A strawberry on the rim -->
+        <path d="M8 10 Q4 14 8 20 Q12 24 16 20 Q20 14 16 10 Q12 8 8 10 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+        <path d="M8 10 Q12 5 16 10 Q12 9 8 10 Z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+      </svg>
+    <h1 class="titre text-4xl md:text-6xl font-bold">Make your own smoothie</h1>
+    <p class="text-xl mt-4">Touch the fruits you want!</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-10">
+
+    <!-- The answer: hidden until you press the button -->
+    <section id="resultat" class="ton-smoothie mb-8" hidden>
+      <h2 class="titre-section">Your smoothie is ready!</h2>
+      <p id="fruits-choisis" class="text-5xl"></p>
+      <p id="phrase" class="text-xl mt-3"></p>
+    </section>
+
+    <form id="formulaire">
+      <!-- Touch a fruit: it lights up and says "clink" -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-4">
+
+        <label class="carte choix">
+          <input type="checkbox" name="fruit" value="Mango" class="sr-only">
+          <p class="dessin">🥭</p>
+          <h3 class="text-2xl font-bold">Mango</h3>
+        </label>
+
+        <label class="carte choix">
+          <input type="checkbox" name="fruit" value="Banana" class="sr-only">
+          <p class="dessin">🍌</p>
+          <h3 class="text-2xl font-bold">Banana</h3>
+        </label>
+
+        <label class="carte choix">
+          <input type="checkbox" name="fruit" value="Strawberry" class="sr-only">
+          <p class="dessin">🍓</p>
+          <h3 class="text-2xl font-bold">Strawberry</h3>
+        </label>
+
+        <label class="carte choix">
+          <input type="checkbox" name="fruit" value="Kiwi" class="sr-only">
+          <p class="dessin">🥝</p>
+          <h3 class="text-2xl font-bold">Kiwi</h3>
+        </label>
+
+      </div>
+
+      <!-- The submit button -->
+      <p class="text-center mt-8">
+        <button type="submit" class="bouton text-xl cursor-pointer">Make my smoothie! 🥤</button>
+      </p>
+    </form>
+
+    <!-- The button to go back -->
+    <p class="text-center mt-10">
+      <a class="bouton" href="smoothies.html">← Back to the smoothies</a>
+    </p>
+
+  </main>
+
+  <footer class="text-center py-6">
+    <p>Made with 💖 at The Petite Tarte</p>
+  </footer>
+
+  <!-- A tiny bit of JavaScript: the "clink" sound and the answer -->
+  <script>
+    var formulaire = document.getElementById("formulaire");
+    var resultat = document.getElementById("resultat");
+    var emojis = { Mango: "🥭", Banana: "🍌", Strawberry: "🍓", Kiwi: "🥝" };
+    var son = null;
+
+    // A little glass "clink", made by the browser (no sound file needed)
+    function clink() {
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      son = son || new Audio();
+      [1800, 2700].forEach(function (hz, i) {
+        var o = son.createOscillator();
+        var g = son.createGain();
+        o.type = "sine";
+        o.frequency.value = hz;
+        g.gain.setValueAtTime(i ? 0.06 : 0.15, son.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, son.currentTime + 0.35);
+        o.connect(g);
+        g.connect(son.destination);
+        o.start();
+        o.stop(son.currentTime + 0.4);
+      });
+    }
+
+    // Each time you touch a fruit: clink!
+    formulaire.addEventListener("change", clink);
+
+    // When you press the button: show your smoothie
+    formulaire.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var choisis = Array.from(formulaire.querySelectorAll("input:checked"))
+        .map(function (c) { return c.value; });
+      resultat.hidden = false;
+      if (choisis.length === 0) {
+        document.getElementById("fruits-choisis").textContent = "🤔";
+        document.getElementById("phrase").textContent = "Pick at least one fruit first!";
+      } else {
+        document.getElementById("fruits-choisis").textContent =
+          choisis.map(function (f) { return emojis[f]; }).join(" ");
+        document.getElementById("phrase").textContent = "";
+      }
+      resultat.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+
+</body>
+</html>

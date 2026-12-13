@@ -17,9 +17,10 @@
   src: url("../fonts/lato-900.woff2") format("woff2");
 }
 
-/* The page background: a light purple */
+/* The page background: white, with cute light purple stars */
 body {
-  background-color: #f3e8ff;
+  background-color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='%23ede0fd' stroke='%23ede0fd' stroke-width='4' stroke-linejoin='round'%3E%3Cpolygon points='30.0,21.0 34.1,29.3 43.3,30.7 36.7,37.2 38.2,46.3 30.0,42.0 21.8,46.3 23.3,37.2 16.7,30.7 25.9,29.3'/%3E%3Cpolygon points='122.3,11.3 123.5,17.2 129.0,19.5 123.8,22.5 123.2,28.4 118.8,24.3 113.0,25.7 115.5,20.2 112.5,15.1 118.4,15.8'/%3E%3Cpolygon points='167.2,74.2 173.5,82.8 184.1,82.5 177.9,91.1 181.5,101.1 171.4,97.9 163.0,104.4 162.9,93.8 154.2,87.8 164.2,84.4'/%3E%3Cpolygon points='71.7,100.2 73.6,106.5 79.9,108.6 74.4,112.3 74.4,119.0 69.1,114.9 62.8,116.9 65.0,110.7 61.2,105.3 67.8,105.5'/%3E%3Cpolygon points='16.9,148.4 22.2,154.4 30.1,153.5 26.0,160.3 29.3,167.6 21.6,165.8 15.7,171.2 15.0,163.3 8.0,159.4 15.3,156.2'/%3E%3Cpolygon points='126.3,150.1 129.9,159.3 139.6,161.6 131.9,167.9 132.7,177.9 124.3,172.5 115.2,176.3 117.7,166.7 111.2,159.1 121.1,158.6'/%3E%3C/g%3E%3C/svg%3E");
   font-family: "Lato", sans-serif;
   color: #5b2a3c;
 }
@@ -109,4 +110,53 @@ a.carte {
   padding: 0.75rem 1.5rem;
   border-radius: 9999px;
   text-decoration: none;
+}
+
+/* A big drawing at the top of a page */
+.dessin-grand {
+  height: 6rem;
+}
+
+/* The "make your own smoothie" box */
+.ton-smoothie {
+  background-color: #fbcfe8;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+/* A fruit you can touch to choose it */
+.choix {
+  display: block;
+  cursor: pointer;
+  border-style: solid;
+  border-color: #f9a8d4;
+}
+
+/* A chosen fruit: pink background, bold border */
+.choix:has(input:checked) {
+  background-color: #fbcfe8;
+  border-color: #db2777;
+}
+
+/* Show where the keyboard is */
+.choix:has(input:focus-visible) {
+  outline: 3px solid #db2777;
+  outline-offset: 2px;
+}
+
+/* A box that is hidden must stay hidden */
+.ton-smoothie[hidden] {
+  display: none;
+}
+
+/* The box that is a link: no underline, same colors, floats up like the cards */
+a.lien-boite {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+a.lien-boite:hover {
+  transform: translateY(-8px);
 }

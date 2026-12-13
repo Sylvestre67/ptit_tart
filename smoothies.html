@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smoothies - The Petite Tarte</title>
+  <!-- Tailwind: a box of ready-made crayons -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Our own style -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- The top of the page -->
+  <header class="text-center py-10 px-4">
+    <!-- The same smoothie we drew on the homepage -->
+    <svg class="dessin-grand mx-auto" viewBox="0 0 64 64" role="img" aria-label="A smoothie in a glass with a straw">
+        <!-- The straw -->
+        <path d="M36 30 L42 4 H52" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- The pink smoothie -->
+        <path d="M14 20 H50 L46 56 Q45.5 60 42 60 H22 Q18.5 60 18 56 Z" fill="#f9a8d4"/>
+        <!-- The creamy swirl on top -->
+        <path d="M14 20 Q20 14 26 20 Q32 14 38 20 Q44 14 50 20 Z" fill="#fdf2f8" stroke="#be185d" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Little fruit seeds -->
+        <g fill="#be185d">
+          <circle cx="24" cy="32" r="1.5"/>
+          <circle cx="38" cy="38" r="1.5"/>
+          <circle cx="29" cy="46" r="1.5"/>
+          <circle cx="40" cy="28" r="1.5"/>
+        </g>
+        <!-- The glass outline -->
+        <path d="M12 18 H52 L47 56 Q46.5 62 42 62 H22 Q17.5 62 17 56 Z" fill="none" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Shiny line on the glass -->
+        <path d="M20 28 L22 50" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+        <!-- A strawberry on the rim -->
+        <path d="M8 10 Q4 14 8 20 Q12 24 16 20 Q20 14 16 10 Q12 8 8 10 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+        <path d="M8 10 Q12 5 16 10 Q12 9 8 10 Z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+      </svg>
+    <h1 class="titre text-5xl md:text-7xl font-bold">Smoothies</h1>
+    <p class="text-xl mt-4">Which fruit do you like?</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pb-10">
+
+    <!-- The different fruits -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4">
+
+      <div class="carte">
+        <p class="dessin">🥭</p>
+        <h3 class="text-2xl font-bold">Mango</h3>
+      </div>
+
+      <div class="carte">
+        <p class="dessin">🍌</p>
+        <h3 class="text-2xl font-bold">Banana</h3>
+      </div>
+
+      <div class="carte">
+        <p class="dessin">🍓</p>
+        <h3 class="text-2xl font-bold">Strawberry</h3>
+      </div>
+
+      <div class="carte">
+        <p class="dessin">🥝</p>
+        <h3 class="text-2xl font-bold">Kiwi</h3>
+      </div>
+
+      <!-- The mixes: two fruits together -->
+      <div class="carte">
+        <p class="dessin">🥭🍓</p>
+        <h3 class="text-2xl font-bold">Mango Strawberry</h3>
+      </div>
+
+      <div class="carte">
+        <p class="dessin">🥭🥝</p>
+        <h3 class="text-2xl font-bold">Mango Kiwi</h3>
+      </div>
+
+      <div class="carte">
+        <p class="dessin">🥭🍌</p>
+        <h3 class="text-2xl font-bold">Mango Banana</h3>
+      </div>
+
+    </div>
+
+    <!-- Make your own smoothie! -->
+    <!-- This box is a link: it opens the page where you choose your fruits -->
+    <a class="ton-smoothie lien-boite mt-10" href="ton-smoothie.html">
+      <h2 class="titre-section">Make your own smoothie</h2>
+      <p class="text-3xl">✨ Follow your dreams! ✨</p>
+    </a>
+
+    <!-- The button to go back to the menu -->
+    <p class="text-center mt-10">
+      <a class="bouton" href="index.html">← Back to the menu</a>
+    </p>
+
+  </main>
+
+  <footer class="text-center py-6">
+    <p>Made with 💖 at The Petite Tarte</p>
+  </footer>
+
+</body>
+</html>
